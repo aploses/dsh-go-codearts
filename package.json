@@ -1,0 +1,72 @@
+{
+  "name": "dsh-go-codearts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "码道",
+      "en": "CodeArts"
+    },
+    "icon": "cloud",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "login",
+          "label": {
+            "zh": "码道",
+            "en": "CodeArts"
+          },
+          "icon": "account"
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "state",
+          "icon": "chart",
+          "panel": "main"
+        }
+      ],
+      "panels": [
+        {
+          "id": "main",
+          "title": {
+            "zh": "码道账号",
+            "en": "CodeArts"
+          },
+          "icon": "cloud",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "description": "Huawei Cloud CodeArts credits, daily check-in and sign-in as native dsh-go pills and panels. Self-contained with vendor core.",
+  "author": "YG",
+  "license": "MIT",
+  "homepage": "https://github.com/aploses/dsh-go-codearts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aploses/dsh-go-codearts.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-go",
+    "codearts",
+    "huawei",
+    "credits",
+    "checkin"
+  ]
+}

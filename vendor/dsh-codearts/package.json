@@ -1,0 +1,7 @@
+{
+  "name": "dsh-codearts",
+  "version": "1.4.17",
+  "type": "module",
+  "main": "lib/index.mjs",
+  "exports": { ".": "./lib/index.mjs" }
+}
