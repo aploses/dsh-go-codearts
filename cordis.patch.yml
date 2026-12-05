@@ -2,5 +2,5 @@
 - insert:
     - id: llm-codearts
       name: dsh-codearts
-    - id: dsh-go-codearts
-      name: dsh-go-codearts
+    - id: local-codearts
+      name: local-codearts

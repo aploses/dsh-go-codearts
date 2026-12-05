@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-codearts",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
@@ -34,14 +34,14 @@
       ],
       "composer.strip": [
         {
-          "id": "state",
+          "id": "ca-state",
           "icon": "chart",
-          "panel": "main"
+          "panel": "ca-main"
         }
       ],
       "panels": [
         {
-          "id": "main",
+          "id": "ca-main",
           "title": {
             "zh": "码道账号",
             "en": "CodeArts"
