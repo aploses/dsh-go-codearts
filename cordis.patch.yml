@@ -1,5 +1,6 @@
-# 自包含的 dsh-go 原生插件：原生入口 + vendor 的 dsh-codearts 核心。
-# 不注册对话 provider，也不需要 profile 里另装 dsh-codearts。
+# 一个插件带齐：dsh-codearts 提供 provider/登录/模型，local-codearts 提供原生入口。
 - insert:
+    - id: llm-codearts
+      name: dsh-codearts
     - id: dsh-go-codearts
       name: dsh-go-codearts
