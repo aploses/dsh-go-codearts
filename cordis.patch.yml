@@ -1,4 +1,4 @@
-# 一个插件带齐：dsh-codearts 提供 provider/登录/模型，local-codearts 提供原生入口。
+# 一个插件带齐：dsh-codearts 提供 provider/登录/模型，dsh-go-codearts 提供原生入口。
 - insert:
     - id: llm-codearts
       name: dsh-codearts
