@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-codearts",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
@@ -46,8 +46,7 @@
           "icon": "cloud",
           "placement": [
             "session.tab",
-            "features",
-            "plugin"
+            "features"
           ]
         },
         {
@@ -58,7 +57,6 @@
           },
           "icon": "repeat",
           "placement": [
-            "plugin",
             "features"
           ]
         },
@@ -70,7 +68,6 @@
           },
           "icon": "model",
           "placement": [
-            "plugin",
             "features"
           ]
         }
