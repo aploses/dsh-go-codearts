@@ -42,8 +42,10 @@ provider（`dsh-codearts`）是 `dependencies`，pnpm 会一起装下来。它�
 升级请用 `dsh plugin --profile web add dsh-go-codearts`，不要在插件目录里直接跑
 `npm install`（包内 node_modules 只是指向宿主依赖的软链，会被 npm 清理掉）。
 
-**加载顺序有要求**：`cordis.patch.yml` 里本插件必须排在 `dsh-codearts`（entry id
-`llm-codearts`）前面，否则 provider 会先于自愈执行、import 失败导致整个插件起不来。
+**关于「设置 → 能力」里那一栏只读**：那是引擎侧配置页，能不能改由 App 环境决定（需要宿主
+提供 `dshGoAsyncChange` 能力），有时会整机所有插件都显示「引擎设置是只读的」。不影响插件
+本身——签到、切号、模型开关、自动任务都能在手机原生面板里直接改，完整表单也可以走网页版
+`http://127.0.0.1:3080` → 设置 → 能力。
 
 ## 登录
 
