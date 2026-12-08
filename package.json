@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-codearts",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {

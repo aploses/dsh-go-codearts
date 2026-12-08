@@ -21,31 +21,27 @@ dsh-go 手机原生界面里的华为云 CodeArts 入口：输入框上方一条
 
 面板出现在对话详情页「插件」页签和「全部功能」。
 
-## 依赖
+## 安装
 
-装这一个包就够，不需要另外装 `dsh-codearts`：
+在 dsh-go App 的插件市场里搜码道，点安装就行；也可以用命令行：
 
 ```sh
 dsh plugin --profile web add dsh-go-codearts
 ```
 
-provider（`dsh-codearts`）是 `dependencies`，pnpm 会一起装下来。它依赖的
-`@deepseek-ai/dsh-llm`、`@deepseek-ai/dsh-settings` 等是**宿主提供的 peer**，装包时
-不会被安装到 provider 自己的目录里，所以本插件在加载阶段会自动补一条指向宿主
-`node_modules` 的链接；补过就跳过，pnpm 重装后会再补。
+**一个包带齐，不用另外装任何东西。** 上游 CodeArts 服务端（`lib/core.mjs`）、网页设置卡、
+手机原生面板全部在这一个包里，`dependencies` 是空的，安装时不会从 npm 下载别的包。
 
-宿主位置自动探测，不需要写死：优先环境变量 `DSH_HOST_NODE_MODULES`，其次从进程 `argv`
-里的宿主主模块路径逐层向上找，再次用 `require.resolve('@deepseek-ai/dsh-llm')` 反查，
-最后才回退到 `/opt/dsh/node_modules`、`/opt/dsh-go/node_modules`。装在 nvm、`~/.npm-global`、
-`/usr/lib` 等任意位置都可以；探测不到时会直接报错并提示设置 `DSH_HOST_NODE_MODULES`。
+装完重启引擎，输入框上方就会出现码道胶囊。
 
-升级请用 `dsh plugin --profile web add dsh-go-codearts`，不要在插件目录里直接跑
-`npm install`（包内 node_modules 只是指向宿主依赖的软链，会被 npm 清理掉）。
+## 依赖说明
 
-**关于「设置 → 能力」里那一栏只读**：那是引擎侧配置页，能不能改由 App 环境决定（需要宿主
-提供 `dshGoAsyncChange` 能力），有时会整机所有插件都显示「引擎设置是只读的」。不影响插件
-本身——签到、切号、模型开关、自动任务都能在手机原生面板里直接改，完整表单也可以走网页版
-`http://127.0.0.1:3080` → 设置 → 能力。
+不需要你做任何事，这一节只是解释为什么「装一个包就够」。
+
+插件用到的 `@deepseek-ai/dsh-llm`、`@deepseek-ai/dsh-llm-pi-ai`、
+`@deepseek-ai/dsh-settings`、`@deepseek-ai/schemastery`、`partial-json`、`undici`
+这几项，**DSH 本身就带着**。插件只是在加载时把它们链接过来用，不会下载、不会改动宿主的
+文件，也不会影响其他插件。
 
 ## 登录
 
@@ -61,24 +57,18 @@ dsh plugin --profile web remove dsh-go-codearts
 
 ## 代码归属
 
-**本插件自己写的**（作者 aploses，MIT）
+本插件（作者 aploses，MIT）：
 
-| 文件 | 行数 | 作用 |
-| --- | --- | --- |
-| `lib/index.js` | 约 600 | 手机原生界面：积分胶囊、签到胶囊、码道面板 |
-| `cordis.patch.yml` | 21 | entry 声明 |
+| 文件 | 作用 |
+| --- | --- |
+| `lib/index.js` | 手机原生界面：积分胶囊、签到胶囊、三个面板、切号 |
+| `lib/host.mjs` | 宿主依赖探测与按包链接 |
+| `cordis.patch.yml` | entry 声明 |
 
-**随包自带的 vendor 副本**（上游 `dsh-codearts`，MIT）
+上游 CodeArts 服务端（作者华为，MIT）：
+`lib/core.mjs`、`lib/models-*.mjs`、`lib/version-*.mjs` 等取自 `dsh-codearts` 1.4.17，
+已直接并入本包，不再有单独的 vendor 目录，因此**安装时不需要额外下载上游包**。
+模型调用、OAuth 登录、积分接口、签到、模型目录都由这部分提供；本插件只负责把它们接到
+手机原生界面里。相对上游的人为改动：`version-*.mjs` 里加了按账号记录逐小时用量的
+`accountHoursOf`，让柱状图能按账号分开画。
 
-`vendor/dsh-codearts/` 是 `dsh-codearts` 1.4.17 的完整副本，约 20 万行。华为云 CodeArts
-的**模型调用、OAuth 登录、积分接口、签到、模型目录**全部由它提供 —— 本插件不实现这些
-能力，只负责在手机界面里把它们呈现出来。
-
-副本人为改动只有一处：`lib/version-*.mjs` 里加了按账号记录逐小时用量的
-`accountHoursOf`，让柱状图能按账号分开画，其余代码与上游一致。
-
-**风险提示**
-
-核心能力依赖上游代码。如果上游停止维护或出现不兼容更新，本插件会受影响；那时需要
-同步升级 vendor 副本（注意 `lib/client/` 目录、`package.json` 的 `exports "./client"`
-和 `dsh.client` 声明必须完整）。
