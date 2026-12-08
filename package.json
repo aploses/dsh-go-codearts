@@ -1,15 +1,12 @@
 {
   "name": "dsh-go-codearts",
-  "version": "1.0.7",
+  "version": "1.5.2",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
-  },
-  "dependencies": {
-    "dsh-codearts": "^1.4.17"
   },
   "engines": {
     "dsh": ">=0.2.1-rc.2 <0.3.0-0"
@@ -49,19 +46,44 @@
           "icon": "cloud",
           "placement": [
             "session.tab",
+            "features",
+            "plugin"
+          ]
+        },
+        {
+          "id": "ca-auto",
+          "title": {
+            "zh": "自动任务",
+            "en": "Automation"
+          },
+          "icon": "repeat",
+          "placement": [
+            "plugin",
+            "features"
+          ]
+        },
+        {
+          "id": "ca-models",
+          "title": {
+            "zh": "模型",
+            "en": "Models"
+          },
+          "icon": "model",
+          "placement": [
+            "plugin",
             "features"
           ]
         }
       ]
     }
   },
-  "description": "Huawei Cloud CodeArts credits, daily check-in and sign-in as native dsh-go pills and panels. Self-contained with vendor core.",
-  "author": "YG",
+  "description": "Huawei Cloud CodeArts credits, daily check-in, sign-in and native dsh-go panels. Fully self-contained provider (merged core), no web client, no external dependencies.",
+  "author": "aploses",
   "license": "MIT",
-  "homepage": "https://github.com/YG/dsh-go-codearts",
+  "homepage": "https://github.com/aploses/dsh-go-codearts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YG/dsh-go-codearts.git"
+    "url": "git+https://github.com/aploses/dsh-go-codearts.git"
   },
   "keywords": [
     "dsh-plugin",
@@ -70,5 +92,15 @@
     "huawei",
     "credits",
     "checkin"
-  ]
+  ],
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  }
 }

@@ -1,6 +1,9 @@
-# 一个插件带齐：dsh-codearts 提供 provider/登录/模型，local-codearts 提供原生入口。
+# 一个包带齐：上游 CodeArts 服务端（已并入 lib/core.mjs）、网页设置卡（lib/client/）
+# 与 dsh-go 原生面板，全部在这一个 entry 里。
+#
+# 早先分成 dsh-codearts + 本插件两条 entry 时，provider 的入口与原生面板各自读写
+# 不同的配置字段，需要跨 entry 同步才能保持一致，很容易出现「改了不生效」。
+# 合并成一条 entry 后，两处改的是同一份配置，天然同步。
 - insert:
-    - id: llm-codearts
-      name: dsh-codearts
-    - id: local-codearts
-      name: local-codearts
+    - id: dsh-go-codearts
+      name: dsh-go-codearts
