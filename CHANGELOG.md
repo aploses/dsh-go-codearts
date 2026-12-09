@@ -1,5 +1,94 @@
 # 更新记录
 
+## 1.6.0
+
+- 删掉主面板底部的「开启自动签到」区块（自动签到改在「自动任务」面板里管理）。
+- 面板底部说明文字改为「详细参数（诊断、SDK等）请回到 网页版「我的→设置→ 码道」修改——原生界面不支持该格式。」
+
+## 1.5.9
+
+- 手机原生「码道账号」面板底部新增「鼓励一下 ★」按钮，点了在浏览器打开本插件仓库
+  `aploses/dsh-go-codearts`。
+
+## 1.5.8
+
+1.5.7 发布时上传到了未完成的构建（切号仍报 `buildPatch is not defined`、且缺
+`prompt=login`）。这一版补上真正的修复，内容以 1.5.7 CHANGELOG 描述为准：
+
+- 切号改用 `refresh: true`（不再调用不存在的 `buildPatch()`）
+- provider `pinnedIds()` 每次从磁盘重读，切号免重启、不再「插件停用」
+- 登录成功后把新号设为唯一置顶
+- 授权 URL 加 `prompt=login`，避免加账号被静默登回旧号
+
+## 1.5.7
+
+修切换账号时「插件停用」，以及新增账号后仍登录旧账号的问题。这两个问题同源。
+
+### 根因
+
+provider 的账号 store 用 `loaded()` 缓存账号文件：
+
+```js
+async loaded() { this._loading ??= this.load(); return this._loading; }
+```
+
+面板在**另一个 Store 实例**里改 `pinned`、写文件，provider 里那个实例一直读缓存，看不到
+变化。1.5.2–1.5.6 用 `fiber.restart()` 强制重载 provider 来解决，但 provider 和面板挂在
+**同一个 entry**（`dsh-go-codearts`）上——重启 provider 就是重启插件自己，registration
+被换掉，面板立刻显示「插件停用」，然后回退到旧账号。
+
+### 修复（照搬 WorkBuddy 的思路）
+
+WB 切号没这个问题，是因为它把账号写进 provider 的**实时配置**（`accounts.cn` 是 volatile
+字段），provider 每条请求都读，天然生效，从不重启。
+
+码道没有这个字段，但它有 `store.reloadFromDisk()`：
+
+- **provider 侧**：`pinnedIds()` 每次调用先 `reloadFromDisk()`——provider 每次选号都从
+  磁盘重读，等价于 WB 的实时读。该方法只读本地文件、无网络，很轻量。
+- **面板侧**：切号删掉 `fiber.restart()`，只写 `pinned` 到文件，下一条请求自然用新号。
+- **登录侧**：`upsertFromOAuth` 之后把新号设为唯一置顶，否则旧号还 pinned 着，
+  会出现「登录了新号却仍是旧号」。
+- **加账号**：授权 URL 加 `prompt=login`，强制授权页重新走登录/选号，避免浏览器
+  留着华为云会话时点「加账号」被静默自动通过、直接登回旧号。（是否生效取决于华为云
+  是否识别该参数，不识别时行为同前、无害。）
+
+实测：面板写文件后，provider 的原 store 实例立即读到新 pinned，无需重启。
+
+## 1.5.6
+
+修切换账号时「插件找不到」然后面板跳回上一个账号的问题。
+
+### 原因
+
+provider 的账号 store 是**加载一次就缓存**的：
+
+```js
+async loaded() {
+  this._loading ??= this.load();
+  return this._loading;
+}
+```
+
+面板切号时新建一个 Store 实例把 `pinned` 写进文件，provider 里那个实例感知不到，所以必须
+重载 provider 让它重建 store 重读账号文档 —— 这一步本身是对的，不能省。
+
+但重载会换掉插件的 registration（`stamp` 与 `token` 都变）。而这次 action 的 `origin` 是
+开始时捕获的，路由层的 `isCurrent()` 比对 `stamp`/`token` 后判定调用已失效，直接
+`rejectStale`，App 于是丢掉返回结果、报「插件找不到」，面板回退到上一个账号。
+
+### 修复
+
+把 provider 重载从 action 的 await 链里挪到**返回之后**异步执行：
+
+```js
+setTimeout(reload, 0)
+return { toast: '已切换账号' }
+```
+
+先让这次调用正常结束（registration 仍然有效），再重载 provider。`setPinned` 与重载逻辑
+本身一行没删。
+
 ## 1.5.5
 
 README 修正与简化：
