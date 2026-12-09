@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-codearts",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
@@ -74,7 +74,7 @@
       ]
     }
   },
-  "description": "Huawei Cloud CodeArts credits, daily check-in, sign-in and native dsh-go panels. Fully self-contained provider (merged core), no web client, no external dependencies.",
+  "description": "华为云码道（CodeArts）积分、每日签到与登录，提供 dsh-go 原生面板。完全自包含的 provider（核心已并入），不需要网页客户端，无外部依赖。",
   "author": "aploses",
   "license": "MIT",
   "homepage": "https://github.com/aploses/dsh-go-codearts",

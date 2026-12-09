@@ -99,6 +99,28 @@ README 修正与简化：
 
 功能无变化。
 
+## 1.6.1
+
+同步到 npm 当前主线版本（上一版 1.5.4 已被占用）。代码内容与 1.5.4 相同：
+自动任务改为一次批量 mutate，修「点了没反应」；上游 core 没有思考深度/看图模型配置，
+这两项只能在网页版调整。
+
+## 1.5.4
+
+- 修「自动任务点了没反应」：原来 6 个字段串行写，每写一个都重新 `describe()` + `mutate()`
+  并校验 revision，慢且容易冲突。现在一次 `mutate` 批量写完。
+- 说明：码道上游 core 没有「思考深度 / 看图模型」的配置字段，这两项只能在网页版调整，
+  原生模型面板不提供（写了也会被配置校验拒绝）。
+
+## 1.5.3
+
+- **设置能力页补中文说明**：14 个字段（`enabledModels`、`contextWindowOverrides`、
+  `maxTokensOverrides`、`maxConcurrentPerAccount`、`maxConcurrentOverrides`、`retryPolicy`、
+  `showCreditDock`、`showQueueDock`、`showSidebarPanel`、`showSettingsEntry`、
+  `showModelDetailDock`、`autoClaim`、`keepAliveDaemon`、`queueWaitUntilReady`）
+  全部换成中文描述，和网页版设置卡是同一份配置。
+- 主面板「退出账号」下面新增「设置」按钮，直达「设置 › 能力 › 插件 › CodeArts」。
+
 ## 1.5.2
 
 和 `dsh-go-workbuddy` 1.8.2 同源的安全修复：原来给宿主依赖建链接时把整个宿主
