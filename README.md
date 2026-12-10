@@ -75,8 +75,5 @@ dsh plugin --profile web remove dsh-go-codearts
 
 ## 支持
 
-如果这个项目帮到你了，可以请我喝杯咖啡 ☕（非必须）
-
-[点击查看微信收款码](./docs/wechat-donate.jpg)
-
-![微信收款码](./docs/wechat-donate.jpg)
+如果这个项目帮到你了，可以请我喝杯咖啡 ☕（非必须）。
+[点这里查看收款码](./docs/wechat-donate.jpg)
