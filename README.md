@@ -73,11 +73,10 @@ dsh plugin --profile web remove dsh-go-codearts
 `accountHoursOf`，让柱状图能按账号分开画。
 
 
-<details>
-<summary>如果这个项目帮到你了（非必须）</summary>
+## 支持
 
-可以请我喝杯咖啡 ☕
+如果这个项目帮到你了，可以请我喝杯咖啡 ☕（非必须）
 
-<img src="./docs/wechat-donate.png" alt="微信收款码" width="240">
+[点击查看微信收款码](./docs/wechat-donate.jpg)
 
-</details>
+![微信收款码](./docs/wechat-donate.jpg)
