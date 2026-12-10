@@ -72,3 +72,12 @@ dsh plugin --profile web remove dsh-go-codearts
 手机原生界面里。相对上游的人为改动：`version-*.mjs` 里加了按账号记录逐小时用量的
 `accountHoursOf`，让柱状图能按账号分开画。
 
+
+<details>
+<summary>如果这个项目帮到你了（非必须）</summary>
+
+可以请我喝杯咖啡 ☕
+
+<img src="./docs/wechat-donate.png" alt="微信收款码" width="240">
+
+</details>
