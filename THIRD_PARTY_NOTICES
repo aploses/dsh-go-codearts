@@ -1,0 +1,13 @@
+THIRD-PARTY NOTICES
+
+This package bundles code from the following upstream project (MIT License):
+
+  dsh-codearts 1.4.17
+  https://github.com/elegant01/dsh-codearts
+  Copyright (c) 2026 you
+
+Files derived from upstream:
+  lib/core.mjs, lib/models-*.mjs, lib/version-*.mjs, lib/auth-*.mjs,
+  lib/keeper-*.mjs, lib/estimate-*.mjs, lib/openai-completions-*.mjs
+
+The full upstream license text is reproduced in LICENSE-UPSTREAM.

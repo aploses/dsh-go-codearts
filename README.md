@@ -80,9 +80,10 @@ dsh plugin --profile web remove dsh-go-codearts
 | `lib/host.mjs` | 宿主依赖探测与按包链接 |
 | `cordis.patch.yml` | entry 声明 |
 
-上游 CodeArts 服务端（作者华为，MIT）：
-`lib/core.mjs`、`lib/models-*.mjs`、`lib/version-*.mjs` 等取自 `dsh-codearts` 1.4.17，
-已直接并入本包，不再有单独的 vendor 目录，因此**安装时不需要额外下载上游包**。
+上游 CodeArts 服务端（作者 elegant01 / “you”，MIT，见 `LICENSE-UPSTREAM`）：
+`lib/core.mjs`、`lib/models-*.mjs`、`lib/version-*.mjs` 等取自 `dsh-codearts` 1.4.17
+（https://github.com/elegant01/dsh-codearts），已直接并入本包，不再有单独的 vendor
+目录，因此**安装时不需要额外下载上游包**。第三方许可声明见 `THIRD_PARTY_NOTICES`。
 模型调用、OAuth 登录、积分接口、签到、模型目录都由这部分提供；本插件只负责把它们接到
 手机原生界面里。相对上游的人为改动：`version-*.mjs` 里加了按账号记录逐小时用量的
 `accountHoursOf`，让柱状图能按账号分开画。

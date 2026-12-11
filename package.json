@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-codearts",
-  "version": "1.6.4",
+  "version": "1.6.6",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
@@ -94,7 +94,9 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE-UPSTREAM",
+    "THIRD_PARTY_NOTICES"
   ],
   "exports": {
     ".": "./lib/index.js",
