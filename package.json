@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-codearts",
-  "version": "1.6.6",
+  "version": "1.6.7",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
@@ -9,7 +9,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
   },
   "dshGo": {
     "v": 1,
